@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Invitación digital · XV</title>
+  <meta name="description" content="Invitación digital · XV" />
+
+  <style>
+    :root{
+      --bg1:#0b0f17;
+      --bg2:#070a10;
+      --pill: rgba(255,255,255,.08);
+      --pillBorder: rgba(255,255,255,.14);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.72);
+      --shadow: 0 18px 60px rgba(0,0,0,.55);
+      --radius: 26px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 900px at 30% 0%, rgba(255,255,255,.12), transparent 55%),
+        radial-gradient(900px 600px at 80% 20%, rgba(255,255,255,.07), transparent 60%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      min-height:100vh;
+    }
+    .wrap{
+      width:min(520px, 100%);
+      margin:0 auto;
+      padding:18px 14px 28px;
+    }
+    .pills{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      margin-bottom:14px;
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 14px;
+      border-radius:999px;
+      background: var(--pill);
+      border:1px solid var(--pillBorder);
+      color: var(--muted);
+      font-weight:700;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      user-select:none;
+    }
+    .dot{
+      width:10px;height:10px;border-radius:999px;
+      background: rgba(255,255,255,.55);
+      box-shadow: 0 0 18px rgba(255,255,255,.18);
+    }
+    .pill b{color: var(--text); font-weight:900}
+
+    .card{
+      margin-top:10px;
+      background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.05));
+      border:1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .hero{
+      padding:22px 20px 18px;
+      text-align:center;
+      background:
+        radial-gradient(800px 300px at 50% 0%, rgba(255,255,255,.15), transparent 60%),
+        rgba(255,255,255,.03);
+    }
+    .hero .tiny{
+      letter-spacing:.28em;
+      text-transform:uppercase;
+      color: rgba(255,255,255,.70);
+      font-weight:800;
+      font-size:.9rem;
+    }
+    .hero h1{
+      margin:10px 0 6px;
+      font-size: 3rem;
+      letter-spacing:-.02em;
+      font-weight:900;
+    }
+    .hero p{
+      margin:0;
+      color: rgba(255,255,255,.78);
+      font-size:1.05rem;
+      line-height:1.55;
+      font-weight:650;
+    }
+    .hero p strong{color: rgba(255,255,255,.92); font-weight:900}
+
+    .details{
+      padding:14px 14px 16px;
+      background: rgba(0,0,0,.10);
+      border-top:1px solid rgba(255,255,255,.08);
+    }
+    .detailsTop{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:12px;
+    }
+    .detailsTop .title{
+      font-weight:950;
+      font-size:1.2rem;
+      margin-left:6px;
+    }
+    .datePill{
+      padding:10px 14px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color: rgba(255,255,255,.78);
+      font-weight:850;
+      font-size:.95rem;
+      white-space:nowrap;
+    }
+
+    .rows{
+      background: rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: 22px;
+      overflow:hidden;
+    }
+    .row{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+      padding:14px 16px;
+      align-items:start;
+      border-top:1px dashed rgba(255,255,255,.10);
+    }
+    .row:first-child{border-top:none}
+    .k{
+      color: rgba(255,255,255,.70);
+      font-weight:900;
+      font-size:1.05rem;
+    }
+    .v{
+      text-align:right;
+      font-weight:950;
+      color: rgba(255,255,255,.86);
+      line-height:1.15;
+      font-size:1.15rem;
+    }
+    .v small{
+      display:block;
+      font-weight:750;
+      color: rgba(255,255,255,.62);
+      margin-top:4px;
+      font-size:1rem;
+    }
+
+    .important{
+      margin-top:12px;
+      padding:12px 14px;
+      border-radius: 18px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      color: rgba(255,255,255,.72);
+      font-weight:750;
+      line-height:1.45;
+    }
+    .important b{color: rgba(255,255,255,.90); font-weight:950}
+
+    .btnRow{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+      margin-top:14px;
+    }
+    .btn{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:14px 14px;
+      border-radius: 18px;
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.06);
+      color: rgba(255,255,255,.90);
+      text-decoration:none;
+      font-weight:950;
+      box-shadow: 0 10px 30px rgba(0,0,0,.22);
+      user-select:none;
+    }
+    .btn:active{transform: scale(.99)}
+    .btn.primary{
+      background: rgba(255,255,255,.10);
+      border-color: rgba(255,255,255,.22);
+    }
+
+    .below{
+      margin-top:14px;
+      display:flex;
+      justify-content:center;
+    }
+    .confirm{
+      width:100%;
+      text-align:center;
+      padding:14px 14px;
+      border-radius: 18px;
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.08);
+      color: rgba(255,255,255,.92);
+      font-weight:950;
+      text-decoration:none;
+      box-shadow: 0 10px 30px rgba(0,0,0,.22);
+    }
+
+    /* Player oculto */
+    #ytPlayer{
+      position:fixed;
+      width:1px; height:1px;
+      left:-9999px; top:-9999px;
+      opacity:0;
+      pointer-events:none;
+    }
+
+    .hint{
+      margin-top:12px;
+      text-align:center;
+      color: rgba(255,255,255,.60);
+      font-weight:800;
+      font-size:.95rem;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="pills">
+      <div class="pill"><span class="dot"></span> Invitación digital · XV</div>
+      <div class="pill">Reservar color: <b>PLATEADO</b></div>
+    </div>
+
+    <div class="card">
+      <div class="hero">
+        <div class="tiny">MIS XV</div>
+        <h1 id="nombre">Cami</h1>
+        <p>
+          Te invito a compartir una noche<br>
+          inolvidable ✨<br>
+          <strong>¡No faltes!</strong>
+        </p>
+      </div>
+
+      <div class="details">
+        <div class="detailsTop">
+          <div class="title">Detalles</div>
+          <div class="datePill" id="fechaLarga">viernes, 20 de febrero de 2026</div>
+        </div>
+
+        <div class="rows">
+          <div class="row">
+            <div class="k">Fecha</div>
+            <div class="v">Viernes<br>20/02/2026</div>
+          </div>
+          <div class="row">
+            <div class="k">Horario</div>
+            <div class="v">22:00 <small>a</small>05:00</div>
+          </div>
+          <div class="row">
+            <div class="k">Dirección</div>
+            <div class="v">Yapeyú 479<small>Bernal, Buenos Aires</small></div>
+          </div>
+        </div>
+
+        <div class="important">
+          🟢 <b>Importante:</b> Reservá el color <b>plateado/gris</b> y <b>verde</b> (todos sus tonos, incluido <b>petróleo</b>) si podés 😄.
+        </div>
+
+        <div class="btnRow">
+          <a class="btn primary" href="#" id="btnAgendar">Agendar</a>
+          <a class="btn" href="#" id="btnMaps" target="_blank" rel="noopener">Cómo llegar</a>
+        </div>
+
+        <div class="below">
+          <a class="confirm" href="#" id="btnConfirmar" target="_blank" rel="noopener">Confirmar</a>
+        </div>
+
+        <div class="hint" id="musicHint">🎵 Tocá la pantalla para iniciar la música</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- YouTube player oculto -->
+  <div id="ytPlayer"></div>
+
+  <script>
+    // CONFIG ya listo con tu data
+    const CONFIG = {
+      nombre: "Cami",
+      youtubeVideoId: "0-p5EbAsxUM",
+      startAt: 10,
+      mapsLink: "https://www.google.com/maps/search/?api=1&query=Yapey%C3%BA%20479%2C%20Bernal%2C%20Buenos%20Aires",
+      whatsappNumero: "5491159595434",
+      whatsappMsg: "Hola! Confirmo asistencia a los XV 🙂"
+    };
+
+    document.getElementById("nombre").textContent = CONFIG.nombre;
+    document.getElementById("btnMaps").href = CONFIG.mapsLink;
+    document.getElementById("btnConfirmar").href =
+      `https://wa.me/${CONFIG.whatsappNumero}?text=${encodeURIComponent(CONFIG.whatsappMsg)}`;
+
+    // Calendario .ics
+    document.getElementById("btnAgendar").addEventListener("click", (e) => {
+      e.preventDefault();
+      const start = new Date("2026-02-20T22:00:00");
+      const end = new Date(start.getTime() + 7*60*60*1000);
+
+      function toICSDate(d){
+        const z = new Date(d.getTime() - d.getTimezoneOffset()*60000);
+        return z.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}Z$/,"Z");
+      }
+
+      const ics =
+`BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Invitacion XV//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:${Date.now()}@xv
+DTSTAMP:${toICSDate(new Date())}
+DTSTART:${toICSDate(start)}
+DTEND:${toICSDate(end)}
+SUMMARY:XV de ${CONFIG.nombre}
+LOCATION:Yapeyú 479, Bernal, Buenos Aires
+DESCRIPTION:Confirmación por WhatsApp
+END:VEVENT
+END:VCALENDAR`;
+
+      const blob = new Blob([ics], {type:"text/calendar;charset=utf-8"});
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `XV_${CONFIG.nombre}.ics`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    });
+
+    // ===== YouTube Audio (oculto) + primer toque + segundo 10 =====
+    let player = null;
+    let ready = false;
+    let requested = false;
+    let started = false;
+
+    (function(){
+      const tag = document.createElement("script");
+      tag.src = "https://www.youtube.com/iframe_api";
+      document.head.appendChild(tag);
+    })();
+
+    window.onYouTubeIframeAPIReady = function(){
+      player = new YT.Player("ytPlayer", {
+        videoId: CONFIG.youtubeVideoId,
+        playerVars: {
+          autoplay: 0,
+          controls: 0,
+          disablekb: 1,
+          fs: 0,
+          modestbranding: 1,
+          rel: 0,
+          playsinline: 1
+        },
+        events: {
+          onReady: () => {
+            ready = true;
+            if(requested) startMusic();
+          }
+        }
+      });
+    };
+
+    function startMusic(){
+      if(!player || !ready || started) return;
+      try{
+        player.unMute();                 // por si arranca muteado
+        player.setVolume(100);
+        player.seekTo(CONFIG.startAt, true);
+        player.playVideo();
+        started = true;
+        document.getElementById("musicHint").textContent = "🎵 Música activa";
+      }catch(e){
+        document.getElementById("musicHint").textContent = "🎵 Tocá de nuevo para iniciar";
+      }
+    }
+
+    function requestStart(){
+      requested = true;
+      if(ready) startMusic();
+      else document.getElementById("musicHint").textContent = "🎵 Cargando música…";
+    }
+
+    // Primer toque/click en cualquier lado
+    ["pointerdown","touchstart","click","keydown"].forEach(ev=>{
+      window.addEventListener(ev, requestStart, { once:true, passive:true });
+    });
+  </script>
+</body>
+</html>
